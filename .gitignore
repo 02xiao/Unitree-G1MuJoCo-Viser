@@ -1,0 +1,43 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+logs/
+*.log
+
+# Generated outputs
+kimodo_outputs/
+zsmt_outputs/
+outputs/
+tmp/
+*.csv
+*.npz
+*.mp4
+
+# Large model weights - do not commit
+base_models/
+models/
+checkpoints/
+weights/
+text_encoders/
+text_encoders_merged/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+
+# External source trees
+kimodo/
+Zero-Shot-Motion-Tracking/
+gpudevbox-fork/
+gpudevbox-fork-sparse/
+
+# Local env / IDE
+.env
+.venv/
+.vscode/
+.idea/
+conda-meta/
