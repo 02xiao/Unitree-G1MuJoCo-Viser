@@ -7,17 +7,21 @@ __pycache__/
 # Logs
 logs/
 *.log
+MUJOCO_LOG.TXT
 
 # Generated outputs
 kimodo_outputs/
 zsmt_outputs/
 outputs/
 tmp/
-*.csv
 *.npz
 *.mp4
 
-# Large model weights - do not commit
+# Motion CSV (allow demo playback CSV only)
+*.csv
+!g1_moves/g1_moves_outputs/web_csv/*.csv
+
+# Large model weights - download separately
 base_models/
 models/
 checkpoints/
@@ -28,16 +32,37 @@ text_encoders_merged/
 *.ckpt
 *.pth
 *.pt
+*.onnx
+
+# G1 Moves data cache & retarget PKL (use download script)
+g1_moves/g1_moves_data/.cache/
+g1_moves/g1_moves_data/**/retarget/*.pkl
+g1_moves/g1_moves_data/**/training/
 
 # External source trees
 kimodo/
 Zero-Shot-Motion-Tracking/
 gpudevbox-fork/
 gpudevbox-fork-sparse/
+conda-meta/
+
+# Legacy Kimodo pipeline (not used by G1 Studio)
+scripts/kimodo_cn_auto_to_web.sh
+scripts/zh_to_kimodo_prompt.py
+pipeline/web_mujoco_tracking_viser.py
+assets/proto_tracker/
 
 # Local env / IDE
 .env
 .venv/
 .vscode/
 .idea/
-conda-meta/
+gvhmr_gmr/local_paths.yaml
+gvhmr_gmr/artifacts/videos/
+gvhmr_gmr/videos/
+!gvhmr_gmr/videos/aist_samples/README.md
+gvhmr_gmr/artifacts/**/*.pkl
+gvhmr_gmr/artifacts/**/*.pt
+g1moves_gallery_zh_viser.py
+g1_moves/g1_moves_scripts/play_g1moves_qpos_viser.py
+g1_moves/g1_moves_scripts/g1moves_gallery_zh_viser.py
